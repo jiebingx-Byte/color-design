@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="输入一个主色，生成五组、每组十档的协调色阶">
+  <title>Color Design</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Color Design</span>
+      </a>
+
+      <div class="segmented" role="group" aria-label="配色模式">
+        <button type="button" class="seg is-active" data-theme="light" aria-pressed="true">浅色</button>
+        <button type="button" class="seg" data-theme="dark" aria-pressed="false">暗黑</button>
+      </div>
+
+      <span class="topbar-meta">5 组 · 10 档</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Color System Generator</p>
+      <h1 class="hero-title">为一种颜色，<span class="grad">生成整套色阶</span></h1>
+      <p class="hero-lead">输入品牌主色，即刻推导 5 组语义色 × 10 档色阶，浅色与暗黑一键切换。</p>
+
+      <div class="hero-actions">
+        <div class="primary-field">
+          <input type="color" id="primaryPicker" aria-label="选择主色">
+          <input type="text" id="primaryHex" class="hero-hex" spellcheck="false" maxlength="7" aria-label="主色十六进制色值">
+        </div>
+        <span class="bar-divider" aria-hidden="true"></span>
+        <button type="button" class="btn-pill" id="exportBtn">导出 PNG</button>
+        <button type="button" class="btn-pill btn-ghost" id="refreshBtn">重新生成</button>
+      </div>
+
+      <p class="hero-note" id="modeNote"></p>
+    </section>
+
+    <section class="board-tile" id="board">
+      <div class="board" id="boardGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer" id="about">
+    <div class="footer-inner">
+      <p class="footer-legal">
+        色阶由本地确定性算法生成，不依赖外部接口。点击色块复制色值，点击锁图标可固定该列不随主色变化。
+      </p>
+      <p class="footer-status" id="status"></p>
+    </div>
+  </footer>
+
+  <script src="js/color.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

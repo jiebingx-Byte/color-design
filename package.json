@@ -1,0 +1,17 @@
+{
+  "name": "color-design",
+  "version": "1.0.0",
+  "private": true,
+  "description": "输入一个主色，生成五组语义色 × 十档色阶的配色工具，支持浅色 / 暗黑模式（纯本地算法）",
+  "license": "MIT",
+  "keywords": [
+    "color",
+    "palette",
+    "color-generator",
+    "design-system",
+    "tailwind"
+  ],
+  "scripts": {
+    "start": "node server.js"
+  }
+}
